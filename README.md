@@ -30,39 +30,9 @@ La base activa, la configuración y los logs se almacenan localmente. Algunas fu
 
 Consulta la [guía de usuario](docs/USER_GUIDE.md), la [configuración](docs/CONFIGURATION.md) y la [página de privacidad](static/privacy.html).
 
-## Desarrollo
+## Desarrollo y documentación
 
-```bat
-git clone https://github.com/miguel-pajuelo/fuel-opt-project.git
-cd fuel-opt-project
-py -3.12 -m venv .venv
-.venv\Scripts\activate
-python -m pip install -r requirements-runtime.lock -r requirements-test.txt
-python fuelopt_launcher.py
-```
-
-Checks principales:
-
-```bat
-python -m pytest
-scripts\release_check.cmd
-git diff --check
-```
-
-Consulta [Desarrollo](docs/DEVELOPMENT.md), [Arquitectura](docs/ARCHITECTURE.md) y [Publicación](docs/RELEASING.md).
-
-## Documentación
-
-- [Índice de documentación](docs/README.md)
-- [Instalación y desinstalación](docs/INSTALLATION.md)
-- [Guía de usuario](docs/USER_GUIDE.md)
-- [Cómo funciona FuelOpt](static/como-funciona.html)
-- [Configuración](docs/CONFIGURATION.md)
-- [Solución de problemas](docs/TROUBLESHOOTING.md)
-- [Seguridad](SECURITY.md)
-- [Fuentes de datos y atribución](docs/DATA_SOURCES_AND_ATTRIBUTION.md)
-- [Avisos de terceros](docs/THIRD_PARTY_NOTICES.md)
-- [Historial de cambios](CHANGELOG.md)
+El código fuente está en [GitHub](https://github.com/miguel-pajuelo/fuel-opt-project). Para preparar el entorno, ejecutar desde fuente y lanzar los checks consulta [Desarrollo](docs/DEVELOPMENT.md). El resto de guías está en el [índice de documentación](docs/README.md).
 
 ## Licencia
 

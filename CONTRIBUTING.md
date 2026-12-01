@@ -4,13 +4,7 @@ Mantén cada cambio limitado, revisable y vinculado a un problema verificable.
 
 ## Entorno
 
-Usa Python 3.12, un entorno virtual y una rama propia:
-
-```bat
-python -m pip install -r requirements-runtime.lock -r requirements-test.txt
-```
-
-Añade `requirements-build.txt` únicamente para empaquetado. Los commits deben describir una sola unidad lógica.
+Prepara el entorno según [DEVELOPMENT.md](docs/DEVELOPMENT.md) y trabaja en una rama propia. Los commits deben describir una sola unidad lógica.
 
 ## Seguridad y datos
 

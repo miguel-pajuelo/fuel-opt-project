@@ -140,21 +140,6 @@
     });
     let optimizeLoadingTimer = null;
     let optimizeLoadingMessageIndex = 0;
-    function formatRefreshDate(value) {
-      if (!value) return '--';
-      const date = new Date(value);
-      if (Number.isNaN(date.getTime())) return '--';
-      const time = new Intl.DateTimeFormat('es-ES', {
-        hour: 'numeric',
-        minute: '2-digit',
-      }).format(date);
-      const day = new Intl.DateTimeFormat('es-ES', {
-        day: '2-digit',
-        month: '2-digit',
-      }).format(date);
-      return `${time} ${day}`;
-    }
-
     function refreshTimestampValue(catalog) {
       return (
         catalog?.source_fetched_at
@@ -204,31 +189,6 @@
         }
       }
       return [];
-    }
-
-    function summarizeCatalogReason(reason) {
-      const text = String(reason || '').trim();
-      if (!text) return '';
-      if (/MINETUR fetch failed|Could not fetch MINETUR/i.test(text)) {
-        return 'No se pudo refrescar MINETUR; usando datos locales.';
-      }
-      if (/PRICE_CACHE/i.test(text)) return 'Usando caché de precios con metadatos limitados.';
-      if (/BALLENOIL_CACHE/i.test(text)) return 'Usando caché parcial de Ballenoil.';
-      return text.length > 120 ? `${text.slice(0, 117)}...` : text;
-    }
-
-    function sourceLabel(catalog) {
-      const source = String(catalogValue(catalog, 'source') || '').trim();
-      if (!source) return 'Fuente: --';
-      if (/SNAPSHOT/i.test(source)) return 'Datos de snapshot';
-      if (/PRICE_CACHE/i.test(source)) return 'Datos de caché de precios';
-      if (/BALLENOIL_CACHE/i.test(source)) return 'Datos parciales Ballenoil';
-      return `Fuente: ${source}`;
-    }
-
-    function isCatalogDegraded(catalog) {
-      const degraded = catalogValue(catalog, 'degraded');
-      return degraded === true || degraded === 'true' || catalogReasons(catalog).length > 0;
     }
 
     function catalogFreshnessClass(value) {
@@ -557,15 +517,6 @@
       });
     }
 
-    function scheduleStationFocus(station, delayMs = 0) {
-      state.focusRequestId += 1;
-      const requestId = state.focusRequestId;
-      setTimeout(() => {
-        if (requestId !== state.focusRequestId) return;
-        focusStation(station, true);
-      }, delayMs);
-    }
-
     function setRouteStatus(message = '', tone = '') {
       const element = $('route_status');
       element.textContent = message;
@@ -774,10 +725,6 @@
       clearCurrentRouteLayer();
     }
 
-    function resetMapView() {
-      map.setView([40.4168, -3.7038], 6);
-    }
-
     function elementIsVisible(element) {
       if (!element || element.hidden) return false;
       const style = window.getComputedStyle(element);
@@ -913,11 +860,6 @@
         paddingTopLeft: [padding.left, padding.top],
         paddingBottomRight: [padding.right, padding.bottom],
       });
-    }
-
-    function fitRouteToVisibleArea(layerOrBounds, options = {}) {
-      const bounds = routeBoundsFromLayer(layerOrBounds);
-      fitBoundsToVisibleArea(bounds, options);
     }
 
     function refitVisibleRoute(delayMs = 0) {
@@ -1919,13 +1861,6 @@
       return [station.address, station.municipality].filter(Boolean).join(' · ');
     }
 
-    function hasValidCoords(place) {
-      if (!place) return false;
-      const lat = Number(place.lat);
-      const lon = Number(place.lon);
-      return Number.isFinite(lat) && Number.isFinite(lon);
-    }
-
     function formatMapsPlace(place) {
       if (!place) return '';
       const lat = Number(place.lat);
@@ -1962,10 +1897,6 @@
       return `https://www.google.com/maps/dir/?${params.join('&')}`;
     }
 
-    function hasMapsTarget(station) {
-      return Boolean(formatMapsPlace(station));
-    }
-
     function mapsButtonHtml(station) {
       const mapsUrl = buildGoogleMapsDirectionsUrl({
         origin: state.origin,
@@ -1997,11 +1928,6 @@
           <img src="${escapeHtml(logoSrc)}" alt="${escapeHtml(alt)}" loading="lazy" onerror="this.src='${BRAND_LOGO_FALLBACK}'">
         </span>
       `;
-    }
-
-    function formattedSignedEuro(value) {
-      const amount = Number(value || 0);
-      return amount >= 0 ? fmtEuro(amount) : `-${fmtEuro(Math.abs(amount))}`;
     }
 
     function formattedSignedLiters(value) {
@@ -2109,8 +2035,6 @@
         };
       }
       const savingValue = numericMetric(selected.net_savings_vs_reference_eur) || 0;
-      const savingIntensity = Math.min(Math.abs(savingValue), 5) / 5;
-      const savingOpacity = savingIntensity * 0.28;
       return {
         label: `Ahorro estimado ${infoIconHtml('ahorro', 'below')}`,
         value: fmtEuro(savingValue),
