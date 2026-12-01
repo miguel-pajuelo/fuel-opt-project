@@ -8,7 +8,7 @@ Los logs se encuentran en `%LOCALAPPDATA%\FuelOpt\logs`. No los publiques sin re
 
 ## No aparecen el mapa o las rutas
 
-Leaflet está incluido, pero las teselas de OpenStreetMap requieren conexión. Si el mapa muestra "Access blocked" o errores 403, OSM está rechazando peticiones sin `Referer`: actualiza a FuelOpt 0.1.3 o posterior y revisa que ninguna extensión o proxy elimine esa cabecera.
+Leaflet está incluido, pero las teselas de OpenStreetMap requieren conexión. Si el mapa muestra "Access blocked" o errores 403, OSM está rechazando peticiones sin `Referer`: actualiza a la [última versión publicada](https://github.com/miguel-pajuelo/fuel-opt-project/releases/latest) y revisa que ninguna extensión o proxy elimine esa cabecera.
 
 La búsqueda por dirección y las rutas por carretera necesitan una clave ORS válida. Si el buscador indica que falta la clave, configúrala con `FuelOpt.exe --set-ors-key` (ver [Configuración](CONFIGURATION.md)).
 

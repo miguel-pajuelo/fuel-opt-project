@@ -1,8 +1,8 @@
 # Publicación
 
-## 0.1.2 — 2026-07-19
+## 0.1.3 — 2026-12-01
 
-La versión estable actualiza la identidad visual, incorpora el vídeo de la guía rápida y mejora su diseño responsive.
+La versión estable restaura las teselas de OpenStreetMap, explica cuándo falta la clave de OpenRouteService y retira la CLI histórica y el código sin uso.
 
 ## Preparación
 

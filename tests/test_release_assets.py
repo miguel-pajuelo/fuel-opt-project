@@ -24,13 +24,13 @@ from scripts.verify_release_assets import (
 )
 
 
-VERSION = "0.1.2"
-TAG = "v0.1.2"
+VERSION = "0.1.3"
+TAG = "v0.1.3"
 COMMIT = "a" * 40
-TITLE = "FuelOpt 0.1.2"
+TITLE = "FuelOpt 0.1.3"
 BODY = (
-    "FuelOpt 0.1.2\n\n"
-    "Artefactos generados para la etiqueta v0.1.2. "
+    "FuelOpt 0.1.3\n\n"
+    "Artefactos generados para la etiqueta v0.1.3. "
     "Verifica el instalador y el ZIP portable con SHA256SUMS.txt antes de utilizarlos.\n"
 )
 

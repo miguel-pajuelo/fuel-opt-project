@@ -136,19 +136,20 @@ def _check_repository_hygiene() -> None:
 def _check_public_documentation() -> None:
     readme = _read("README.md")
     _assert(REPOSITORY_URL in readme and LATEST_RELEASE_URL in readme, "README release links are incorrect")
-    for stale in ("pre-release", "primera versión", "blocker", "FINAL_REVIEW_BACKLOG", "PR2_RECONCILIATION", "0.1.2", "Unreleased"):
+    for stale in ("pre-release", "primera versión", "blocker", "FINAL_REVIEW_BACKLOG", "PR2_RECONCILIATION", "0.1.3", "Unreleased"):
         _assert(stale.lower() not in readme.lower(), f"README contains internal or future wording: {stale}")
 
     changelog = _read("CHANGELOG.md")
     releasing = _read("docs/RELEASING.md")
-    _assert("## [0.1.2] - 2026-07-19" in changelog, "CHANGELOG does not contain the published 0.1.2 date")
+    _assert("## [0.1.3] - 2026-12-01" in changelog, "CHANGELOG does not contain the published 0.1.3 date")
+    _assert("## [0.1.2] - 2026-07-19" in changelog, "published 0.1.2 history is incorrect")
     _assert("## [0.1.1] - 2026-07-15" in changelog, "published 0.1.1 history is incorrect")
     _assert("## [0.1.0] - 2026-07-15" in changelog, "published 0.1.0 history is incorrect")
-    _assert("0.1.2 — 2026-07-19" in releasing, "RELEASING does not identify the stable version")
+    _assert("0.1.3 — 2026-12-01" in releasing, "RELEASING does not identify the stable version")
     for relative in CANONICAL_DOCUMENTS:
         if relative not in {"CHANGELOG.md", "docs/RELEASING.md"}:
             text = _read(relative)
-            _assert("0.1.2" not in text and "Unreleased" not in text, f"Future version leaked into {relative}")
+            _assert("0.1.3" not in text and "Unreleased" not in text, f"Future version leaked into {relative}")
 
     for removed in REMOVED_INTERNAL_DOCUMENTS:
         _assert(not (ROOT / removed).exists(), f"Internal documentation still exists: {removed}")
