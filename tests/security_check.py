@@ -92,6 +92,20 @@ def test_geocode_error_does_not_leak_ors_key(monkeypatch, caplog) -> None:
     assert "geocode_provider_error" in caplog.text
 
 
+def test_missing_ors_key_returns_actionable_message(monkeypatch) -> None:
+    monkeypatch.setattr(api_main, "settings", Settings(ors_api_key=None))
+
+    with pytest.raises(HTTPException) as excinfo:
+        api_main.geocode(q="madrid centro")
+    assert excinfo.value.status_code == 400
+    assert excinfo.value.detail == ors_module.PUBLIC_ORS_KEY_MISSING
+
+    with pytest.raises(ors_module.ORSServiceError) as route_exc:
+        ors_module.ORSRouteProvider(settings=Settings(ors_api_key=None))
+    assert route_exc.value.configuration_error
+    assert route_exc.value.public_message == ors_module.PUBLIC_ORS_KEY_MISSING
+
+
 def test_reverse_geocode_error_does_not_leak_ors_key(monkeypatch, caplog) -> None:
     """H1: same protection on the reverse-geocode path (client + logs)."""
     monkeypatch.setattr(api_main, "reverse_geocode_coordinates", _boom)

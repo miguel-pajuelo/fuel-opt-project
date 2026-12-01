@@ -5,6 +5,7 @@
 ### Fixed
 
 - El mapa vuelve a cargar las teselas de OpenStreetMap: la `Referrer-Policy` pasa de `no-referrer` a `strict-origin-when-cross-origin`, que envía solo el origen local, como exige la política de uso de OSM (#7).
+- Sin clave de OpenRouteService, la búsqueda y las rutas muestran un mensaje que explica cómo configurarla en lugar de un error genérico.
 
 ## [0.1.2] - 2026-07-19
 

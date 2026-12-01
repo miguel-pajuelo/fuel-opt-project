@@ -19,6 +19,10 @@ ORS_REVERSE_GEOCODE_URL = "https://api.heigit.org/pelias/v1/reverse"
 PUBLIC_GEOCODING_ERROR = "No se pudo consultar la ubicación en este momento."
 PUBLIC_ROUTE_ERROR = "No se pudo calcular la ruta en este momento."
 PUBLIC_ROUTING_SERVICE_ERROR = "El servicio de rutas no está disponible temporalmente."
+PUBLIC_ORS_KEY_MISSING = (
+    "Falta configurar la clave de OpenRouteService. "
+    "Ejecuta FuelOpt.exe --set-ors-key para activar la búsqueda de direcciones y las rutas."
+)
 
 logger = logging.getLogger("fuelopt.ors")
 
@@ -76,14 +80,14 @@ def _raise_ors_failure(
     ) from None
 
 
-def _require_ors_key(settings: Settings, operation: str, public_message: str) -> str:
+def _require_ors_key(settings: Settings, operation: str) -> str:
     try:
         return require_ors_api_key(settings)
     except RuntimeError as exc:
         _raise_ors_failure(
             operation,
             exc,
-            public_message,
+            PUBLIC_ORS_KEY_MISSING,
             failure_type="configuration",
             configuration_error=True,
         )
@@ -191,7 +195,7 @@ def geocode_candidates(
     focus_lon: float | None = None,
 ) -> list[dict[str, Any]]:
     cfg = settings or load_settings()
-    api_key = _require_ors_key(cfg, "geocode", PUBLIC_GEOCODING_ERROR)
+    api_key = _require_ors_key(cfg, "geocode")
     params: dict[str, Any] = {
         "api_key": api_key,
         "text": address,
@@ -215,7 +219,7 @@ def geocode_candidates_autocomplete(
     focus_lon: float | None = None,
 ) -> list[dict[str, Any]]:
     cfg = settings or load_settings()
-    api_key = _require_ors_key(cfg, "geocode_autocomplete", PUBLIC_GEOCODING_ERROR)
+    api_key = _require_ors_key(cfg, "geocode_autocomplete")
     params: dict[str, Any] = {
         "api_key": api_key,
         "text": address,
@@ -244,7 +248,7 @@ def reverse_geocode_coordinates(
     size: int = 1,
 ) -> dict[str, Any] | None:
     cfg = settings or load_settings()
-    api_key = _require_ors_key(cfg, "reverse_geocode", PUBLIC_GEOCODING_ERROR)
+    api_key = _require_ors_key(cfg, "reverse_geocode")
     params: dict[str, Any] = {
         "api_key": api_key,
         "point.lat": lat,
@@ -310,11 +314,7 @@ class ORSRouteProvider:
 
     def __init__(self, settings: Settings | None = None, timeout_sec: int = 30, retries: int = 2) -> None:
         self.settings = settings or load_settings()
-        self.api_key = _require_ors_key(
-            self.settings,
-            "route_configuration",
-            PUBLIC_ROUTING_SERVICE_ERROR,
-        )
+        self.api_key = _require_ors_key(self.settings, "route_configuration")
         self.timeout_sec = timeout_sec
         self.retries = retries
 
