@@ -210,7 +210,8 @@ app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 _SECURITY_HEADERS = {
     "X-Content-Type-Options": "nosniff",
     "X-Frame-Options": "DENY",
-    "Referrer-Policy": "no-referrer",
+    # OSM requires a Referer on public tile requests. Send only our origin.
+    "Referrer-Policy": "strict-origin-when-cross-origin",
     "Permissions-Policy": "geolocation=(self), camera=(), microphone=()",
 }
 

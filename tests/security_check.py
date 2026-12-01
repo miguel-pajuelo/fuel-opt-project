@@ -449,7 +449,7 @@ def test_security_headers_baseline_defined() -> None:
     headers = api_main._SECURITY_HEADERS
     assert headers["X-Content-Type-Options"] == "nosniff"
     assert headers["X-Frame-Options"] == "DENY"
-    assert headers["Referrer-Policy"] == "no-referrer"
+    assert headers["Referrer-Policy"] == "strict-origin-when-cross-origin"
     # Geolocation must stay enabled for same-origin (the map uses it).
     assert "geolocation=(self)" in headers["Permissions-Policy"]
     # No strict CSP that would break Leaflet/CDN/inline handlers.

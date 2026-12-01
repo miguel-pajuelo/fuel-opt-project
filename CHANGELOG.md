@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+
+- El mapa vuelve a cargar las teselas de OpenStreetMap: la `Referrer-Policy` pasa de `no-referrer` a `strict-origin-when-cross-origin`, que envía solo el origen local, como exige la política de uso de OSM (#7).
+
 ## [0.1.2] - 2026-07-19
 
 ### Added

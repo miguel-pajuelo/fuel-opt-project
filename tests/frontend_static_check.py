@@ -431,7 +431,7 @@ def test_quick_help_is_scoped_to_the_install_instance() -> None:
     _assert('UI_CACHE_REVISION = "tutorial-playback-v3"' in launcher, "Launcher needs a non-personal UI cache revision.")
     _assert("fuelopt-ui" in launcher, "Launcher must request the revised local UI URL.")
     _assert("/static/styles.css?v=tutorial-step-type-v8" in html, "Critical CSS needs the revised cache key.")
-    _assert("/static/app.js?v=tutorial-playback-v3" in html, "Critical JS needs the revised cache key.")
+    _assert("/static/app.js?v=osm-tiles-v1" in html, "Critical JS needs the revised cache key.")
 
 
 def test_sidebar_and_floating_search_layout() -> None:
@@ -1179,6 +1179,10 @@ def test_map_attribution_uses_official_osm_and_ors_credits() -> None:
     _assert(
         "https://tile.openstreetmap.org/{z}/{x}/{y}.png" in js,
         "Leaflet must use the official OpenStreetMap tile URL without subdomains",
+    )
+    _assert(
+        re.search(r"L\.tileLayer\([^\n]+\{[^;]*referrerPolicy: 'strict-origin-when-cross-origin'", js),
+        "OpenStreetMap tile requests must send the page origin despite the global referrer policy.",
     )
     _assert("https://www.openstreetmap.org/copyright" in js, "OpenStreetMap copyright link is missing")
     _assert("OpenStreetMap contributors" in js, "OpenStreetMap attribution is missing")

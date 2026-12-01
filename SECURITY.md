@@ -15,7 +15,7 @@ GitHub Issues se reserva para ideas, errores funcionales y problemas no sensible
 - El servidor escucha en `127.0.0.1` de forma predeterminada.
 - La escucha en `0.0.0.0` requiere habilitar explícitamente el acceso LAN; no es el modo predeterminado.
 - CORS permanece cerrado salvo que se configure una allowlist explícita. OpenAPI, Swagger y ReDoc están desactivados por defecto.
-- Las cabeceras vigentes incluyen `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer` y una `Permissions-Policy` limitada.
+- Las cabeceras vigentes incluyen `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin` y una `Permissions-Policy` limitada. La política envía solo el origen en solicitudes a terceros para cumplir los requisitos de teselas de OpenStreetMap.
 - Los headers reenviados solo se usan cuando se habilita conscientemente la confianza en proxy. No confíes en headers de proxies no autorizados.
 - Los logs normales anonimizan la IP del cliente. El modo diagnóstico puede registrar más información técnica y debe activarse solo en un entorno controlado.
 - Los secretos se mantienen fuera del repositorio.
