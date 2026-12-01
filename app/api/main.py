@@ -10,7 +10,6 @@ import threading
 import time
 import unicodedata
 import uuid
-from pathlib import Path
 from typing import Any
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
@@ -42,7 +41,6 @@ except ImportError:
         pass
 
 from app.config import load_settings
-from app.config import PROJECT_ROOT
 from app.bootstrap import bootstrap_if_managed
 from app.catalog.refresh_service import (
     EXIT_ALREADY_RUNNING,
@@ -210,7 +208,8 @@ app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 _SECURITY_HEADERS = {
     "X-Content-Type-Options": "nosniff",
     "X-Frame-Options": "DENY",
-    "Referrer-Policy": "no-referrer",
+    # OSM requires a Referer on public tile requests. Send only our origin.
+    "Referrer-Policy": "strict-origin-when-cross-origin",
     "Permissions-Policy": "geolocation=(self), camera=(), microphone=()",
 }
 

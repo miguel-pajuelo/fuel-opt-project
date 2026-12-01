@@ -54,7 +54,6 @@ def test_ors_uses_current_heigit_endpoints() -> None:
 
     production_sources = (
         ROOT / "app" / "routing" / "ors.py",
-        ROOT / "app" / "legacy_cli" / "runtime.py",
     )
     for source in production_sources:
         assert "api.openrouteservice.org" not in source.read_text(encoding="utf-8")
@@ -90,6 +89,20 @@ def test_geocode_error_does_not_leak_ors_key(monkeypatch, caplog) -> None:
 
     # The log must still tell us which path failed.
     assert "geocode_provider_error" in caplog.text
+
+
+def test_missing_ors_key_returns_actionable_message(monkeypatch) -> None:
+    monkeypatch.setattr(api_main, "settings", Settings(ors_api_key=None))
+
+    with pytest.raises(HTTPException) as excinfo:
+        api_main.geocode(q="madrid centro")
+    assert excinfo.value.status_code == 400
+    assert excinfo.value.detail == ors_module.PUBLIC_ORS_KEY_MISSING
+
+    with pytest.raises(ors_module.ORSServiceError) as route_exc:
+        ors_module.ORSRouteProvider(settings=Settings(ors_api_key=None))
+    assert route_exc.value.configuration_error
+    assert route_exc.value.public_message == ors_module.PUBLIC_ORS_KEY_MISSING
 
 
 def test_reverse_geocode_error_does_not_leak_ors_key(monkeypatch, caplog) -> None:
@@ -449,7 +462,7 @@ def test_security_headers_baseline_defined() -> None:
     headers = api_main._SECURITY_HEADERS
     assert headers["X-Content-Type-Options"] == "nosniff"
     assert headers["X-Frame-Options"] == "DENY"
-    assert headers["Referrer-Policy"] == "no-referrer"
+    assert headers["Referrer-Policy"] == "strict-origin-when-cross-origin"
     # Geolocation must stay enabled for same-origin (the map uses it).
     assert "geolocation=(self)" in headers["Permissions-Policy"]
     # No strict CSP that would break Leaflet/CDN/inline handlers.

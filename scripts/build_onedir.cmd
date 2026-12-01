@@ -28,5 +28,4 @@ if errorlevel 1 exit /b 1
 
 echo.
 echo FuelOpt onedir build complete: dist\FuelOpt\FuelOpt.exe
-echo The legacy onefile build remains available through scripts\build_launcher.cmd.
 endlocal

@@ -80,21 +80,6 @@ class HaversineEstimateProvider:
         return _line_geometry(origin, destination)
 
 
-def _prefilter_by_distance(
-    origin: Coordinates,
-    candidates: list[tuple[Station, float]],
-    radius_km: float,
-    max_candidates: int,
-) -> list[tuple[Station, float, float]]:
-    scored: list[tuple[Station, float, float]] = []
-    for station, price in candidates:
-        distance = haversine_km(origin, Coordinates(station.lat, station.lon))
-        if distance <= radius_km:
-            scored.append((station, price, distance))
-    scored.sort(key=lambda row: (row[2], row[1], row[0].station_id))
-    return scored[:max_candidates]
-
-
 def _bounding_box(origin: Coordinates, radius_km: float) -> tuple[float, float, float, float]:
     lat_delta = radius_km / 111.32
     cos_lat = math.cos(math.radians(origin.lat))
@@ -170,21 +155,6 @@ def _distance_to_geometry_km(point: Coordinates, geometry: list[Coordinates]) ->
         _point_segment_distance_km(point, geometry[idx], geometry[idx + 1])
         for idx in range(len(geometry) - 1)
     )
-
-
-def _prefilter_by_corridor(
-    geometry: list[Coordinates],
-    candidates: list[tuple[Station, float]],
-    corridor_radius_km: float,
-    max_candidates: int,
-) -> list[tuple[Station, float, float]]:
-    scored: list[tuple[Station, float, float]] = []
-    for station, price in candidates:
-        distance = _distance_to_geometry_km(Coordinates(station.lat, station.lon), geometry)
-        if distance <= corridor_radius_km:
-            scored.append((station, price, distance))
-    scored.sort(key=lambda row: (row[2], row[1], row[0].station_id))
-    return scored[:max_candidates]
 
 
 def _same_place(origin: Coordinates, destination: Coordinates, threshold_km: float = 1.0) -> bool:

@@ -1,5 +1,17 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+
+- El mapa vuelve a cargar las teselas de OpenStreetMap: la `Referrer-Policy` pasa de `no-referrer` a `strict-origin-when-cross-origin`, que envía solo el origen local, como exige la política de uso de OSM (#7).
+- Sin clave de OpenRouteService, la búsqueda y las rutas muestran un mensaje que explica cómo configurarla en lugar de un error genérico.
+
+### Removed
+
+- CLI histórica de Ballenoil (`main.py`, `app/legacy_cli/`) y su adaptador de scraping, ya excluidos del ejecutable.
+- Scripts del antiguo paquete portable (`FuelOpt.cmd`, `scripts/build_launcher.cmd`, `scripts/package_release.cmd`) y funciones y constantes sin uso.
+
 ## [0.1.2] - 2026-07-19
 
 ### Added

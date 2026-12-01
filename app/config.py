@@ -8,18 +8,12 @@ from app.paths import APP_PATHS
 from app.user_config import DEFAULT_REFRESH_INTERVAL, UserConfig, UserConfigError, load_user_config
 from app.windows_credentials import resolve_ors_api_key
 
-# PROJECT_ROOT remains the immutable code/resource root during Patch 2. Active
-# database migration to APP_PATHS.user_db_path belongs to Patch 3.
+# PROJECT_ROOT is the immutable code/resource root; user data lives under APP_PATHS.
 PROJECT_ROOT = APP_PATHS.resource_root
-DATA_DIR = APP_PATHS.data_dir
-CACHE_DIR = APP_PATHS.cache_dir
-DB_DIR = APP_PATHS.db_dir
 DEFAULT_DB_PATH = APP_PATHS.user_db_path
 DEFAULT_MINETUR_SNAPSHOT_PATH = APP_PATHS.user_snapshot_path
 DEFAULT_ENV_PATH = APP_PATHS.legacy_env_path
-USER_DATA_DIR = APP_PATHS.user_root
 USER_CONFIG_PATH = APP_PATHS.config_path
-USER_LOG_DIR = APP_PATHS.logs_dir
 
 
 def load_dotenv(path: Path = DEFAULT_ENV_PATH) -> None:

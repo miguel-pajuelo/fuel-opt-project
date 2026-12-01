@@ -76,7 +76,6 @@ a = Analysis(
         "IPython",
         "PyInstaller",
         "_pytest",
-        "app.legacy_cli",
         "bcrypt",
         "bs4",
         "cryptography",

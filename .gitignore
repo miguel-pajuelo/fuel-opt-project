@@ -70,3 +70,6 @@ launcher_console*.txt
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Local agent attachments
+.codex-remote-attachments/
