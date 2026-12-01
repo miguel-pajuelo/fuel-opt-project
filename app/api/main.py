@@ -10,7 +10,6 @@ import threading
 import time
 import unicodedata
 import uuid
-from pathlib import Path
 from typing import Any
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
@@ -42,7 +41,6 @@ except ImportError:
         pass
 
 from app.config import load_settings
-from app.config import PROJECT_ROOT
 from app.bootstrap import bootstrap_if_managed
 from app.catalog.refresh_service import (
     EXIT_ALREADY_RUNNING,

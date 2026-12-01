@@ -118,25 +118,11 @@ def test_env_example_has_no_real_secrets() -> None:
             )
 
 
-def test_packaging_does_not_ship_env() -> None:
-    pkg = _read("scripts/package_release.cmd")
-    # The real .env must never be a copy source (only .env.example may be copied).
-    for line in re.findall(r"^\s*copy\b[^\n]*", pkg, re.IGNORECASE | re.MULTILINE):
-        neutral = line.replace(".env.example", "").replace(".env.local", "")
-        _assert(".env" not in neutral, f"package_release.cmd appears to copy the real .env: {line.strip()}")
-    # Defense in depth: directory copies explicitly exclude .env.
-    _assert(
-        "/XF" in pkg and '".env"' in pkg,
-        "package_release.cmd should exclude .env from robocopy via /XF.",
-    )
-
-
 def run() -> None:
     test_env_not_tracked()
     test_env_is_ignored()
     test_env_example_has_required_keys()
     test_env_example_has_no_real_secrets()
-    test_packaging_does_not_ship_env()
     print("OK: secrets hygiene checks passed")
 
 

@@ -54,7 +54,6 @@ def test_ors_uses_current_heigit_endpoints() -> None:
 
     production_sources = (
         ROOT / "app" / "routing" / "ors.py",
-        ROOT / "app" / "legacy_cli" / "runtime.py",
     )
     for source in production_sources:
         assert "api.openrouteservice.org" not in source.read_text(encoding="utf-8")

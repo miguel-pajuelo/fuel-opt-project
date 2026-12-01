@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Mapping
 
 from app.paths import AppPaths
-from app.user_config import UserConfig, load_user_config, save_user_config
+from app.user_config import load_user_config, save_user_config
 from app.windows_credentials import (
     ORS_CREDENTIAL_TARGET,
     CredentialStore,

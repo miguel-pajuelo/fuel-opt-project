@@ -14,7 +14,6 @@ CANONICAL_DOCUMENTS = (
     "SECURITY.md",
     "CONTRIBUTING.md",
     "assets/README.md",
-    "app/legacy_cli/README.md",
     "docs/README.md",
     "docs/INSTALLATION.md",
     "docs/USER_GUIDE.md",

@@ -5,7 +5,7 @@ import re
 from app.data_sources.adapters import BrandRegistry, MineturFilterAdapter, normalize_brand_label
 
 
-# Values verified against docs/rotulos_catalog.txt generated from live MINETUR.
+# Values verified against the live MINETUR "Rótulo" catalog (see git history for the dump).
 NORMALIZATION_VERSION = "brand-registry-v15"
 
 REPSOL = MineturFilterAdapter("Repsol", ["REPSOL", "CAMPSA", "CAMPSA EXPRESS", "PETRONOR"])
